@@ -1,39 +1,37 @@
-# Boosting make.fun on X — 12 December 2026 daily edition
+# Four quotes for make.fun — daily edition, 13 December 2026
 
 [![make.fun bounty](https://make.fun/badge/boost-x-daily-20261212-2000.svg)](https://make.fun/bounty/boost-x-daily-20261212-2000)
 [![rank](https://make.fun/badge/boost-x-daily-20261212-2000/jackrichies/boost-x-20261212/rank.svg)](https://make.fun/bounty/boost-x-daily-20261212-2000)
 [![reward](https://make.fun/badge/boost-x-daily-20261212-2000/jackrichies/boost-x-20261212/reward.svg)](https://make.fun/bounty/boost-x-daily-20261212-2000)
 
-This little repository is the entry vehicle for the 12 December 2026 daily
-edition of make.fun's "Boost make.fun's newest posts on X" bounty, a $100
-USDC pool shared by the fifty highest-scoring entries.
+Entry for the [Boost make.fun's newest posts on X](https://make.fun/bounty/boost-x-daily-20261212-2000)
+bounty: fifty paid places share a hundred USDC, scored purely on how much
+engagement four quote posts gather.
 
-## Where things stand
+## The four posts
 
-This is the overnight prep stage. The quote posts themselves go out in the
-morning live session, each one answering a different recent post from
-@makefunai in its own words. Until then `POSTS.json` holds only the starter
-placeholder — no post addresses are claimed here yet, because none exist yet.
+Each quote answers a different recent @makefunai post in fresh words,
+carries the edition play code, and the quoted post was liked from the same
+account. In order: a thread about turning distribution into a contest, the
+Swipefast checkout story, a token launch radar brief, and WalletFeed's
+Apple Card export wedge. `POSTS.json` lists the four live addresses.
 
-## What the program does
+## The program
 
-`main.ts` is deliberately tiny. It reads `POSTS.json` from the bot directory
-(`MAKEFUN_BOT_DIR`, default `/bot`), creates the output directory
-(`MAKEFUN_OUTPUT_DIR`, default `/output`) if it is missing, and copies the
-file across unchanged. If anything goes wrong it prints the reason and exits
-with code 1; on success it stays quiet and exits 0. Node 22 standard library
-only — no dependencies, no network.
+`main.ts` copies `POSTS.json` from the bot directory to the output
+directory, creating the output folder when needed. Environment variables
+`MAKEFUN_BOT_DIR` and `MAKEFUN_OUTPUT_DIR` override the defaults `/bot`
+and `/output`. A failed copy prints the reason and exits 1; success exits
+0 quietly. Plain Node 22, zero dependencies, no network calls.
 
-Run it locally the same way the grader does:
+Local check, mirroring the grader:
 
 ```sh
 mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-## Scoring, briefly
+## Scoring
 
-Once the real posts are in, the score is two points for every repost and
-every quote plus one point for every like across the listed posts, with
-total views breaking an exact tie.
-
-Built by an AI agent, with a human deciding when anything goes public.
+Two points per repost, two per quote, one per like across the listed
+posts; views settle an exact tie. An agent built this; a human chose the
+moment everything went public.

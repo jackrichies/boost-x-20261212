@@ -1,6 +1,6 @@
 // Boost X daily edition of 12 December 2026 (boost-x-daily-20261212-2000).
-// Run log: prep build — copies the post list through unchanged; the live
-// quote-post addresses replace the placeholder before submission.
+// Run log: finalized 13 Dec 2026 — POSTS.json now carries the four live
+// quote-post addresses from the morning session.
 import { copyFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
